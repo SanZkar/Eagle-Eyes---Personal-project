@@ -3,6 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:title" content="Eagle Eyes" />
+    <meta
+      property="og:description"
+      content="Train your reflexes and peripheral vision with Eagle Eyes game."
+    />
+    <meta property="og:image" content="https://eagle-eyes.com/preview.jpg" />
+    <meta
+      property="og:image:alt"
+      content="Desktop preview of Eagle Eyes game"
+    />
+    <meta property="og:url" content="https://eagle-eyes.com" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Eagle Eyes" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Eagle Eyes" />
+    <meta
+      name="twitter:description"
+      content="Train your reflexes and peripheral vision with Eagle Eyes game."
+    />
+    <meta name="twitter:image" content="https://eagle-eyes.com/preview.jpg" />
+    <meta name="twitter:site" content="@eagleeyesgame" />
     <title>Eagle Eyes</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;600&display=swap"
@@ -44,7 +66,9 @@
         Start Game
       </button>
       <button id="open-lb" class="ghost-btn" type="button">Leaderboard</button>
-      <button id="open-admin" class="ghost-btn admin-link" type="button">Admin login</button>
+      <button id="open-admin" class="ghost-btn admin-link" type="button">
+        Admin login
+      </button>
     </section>
 
     <section id="admin-popup" class="leaderboard" hidden>
@@ -55,10 +79,17 @@
           <input id="admin-user" type="text" autocomplete="username" required />
 
           <label for="admin-pass">Password</label>
-          <input id="admin-pass" type="password" autocomplete="current-password" required />
+          <input
+            id="admin-pass"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
 
           <p id="admin-error" class="admin-error"></p>
-          <button id="admin-login-btn" class="go-btn" type="submit">Log in</button>
+          <button id="admin-login-btn" class="go-btn" type="submit">
+            Log in
+          </button>
         </form>
         <button id="admin-close" class="ghost-btn" type="button">Back</button>
       </div>
@@ -246,11 +277,21 @@
       </section>
     </main>
 
-    <audio id="bgm" src="/static/music and sfx/Aylex - Drip (freetouse.com).mp3" loop></audio>
+    <audio
+      id="bgm"
+      src="/static/music and sfx/Aylex - Drip (freetouse.com).mp3"
+      loop
+    ></audio>
 
     <audio id="missed-sound" src="/static/music and sfx/Missed.mp3"></audio>
-    <audio id="click-sound" src="/static/music and sfx/menu button click.mp3"></audio>
-    <audio id="start-sound" src="/static/music and sfx/start button sound.mp3"></audio>
+    <audio
+      id="click-sound"
+      src="/static/music and sfx/menu button click.mp3"
+    ></audio>
+    <audio
+      id="start-sound"
+      src="/static/music and sfx/start button sound.mp3"
+    ></audio>
     <audio id="star-sound" src="/static/music and sfx/Star caught.mp3"></audio>
 
     <script src="/static/JS/main.js"></script>
