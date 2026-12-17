@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eagle Eyes Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/Css/style.css" />
+    <link rel="stylesheet" href="/static/Css/admin.css" />
+  </head>
+  <body class="admin-page">
+    
+    <section id="login-box" class="lb-card">
+      <h2>Admin login</h2>
+      <form id="login-form">
+        <label for="admin-user">Username</label>
+        <input id="admin-user" type="text" autocomplete="username" required />
+
+        <label for="admin-pass">Password</label>
+        <input id="admin-pass" type="password" autocomplete="current-password" required />
+
+        <p id="login-error" class="admin-error"></p>
+        <button id="login-btn" class="go-btn" type="submit">Log in</button>
+      </form>
+      <a class="ghost-btn back-link" href="/">Back to game</a>
+    </section>
+
+    
+    <section id="admin-panel" class="lb-card" hidden>
+      <h2>Manage scores</h2>
+
+      <div class="lb-tabs" role="group" aria-label="Difficulty">
+        <button type="button" data-level="Rookie">Rookie</button>
+        <button type="button" data-level="Normal">Normal</button>
+        <button type="button" data-level="Veteran">Veteran</button>
+      </div>
+
+      <p id="admin-status" class="small" role="status"></p>
+
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Score</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="admin-rows"></tbody>
+      </table>
+      <p id="admin-empty" class="small" hidden>No scores on this level yet.</p>
+
+      <a class="ghost-btn back-link" href="/">Back to game</a>
+      <button id="logout-btn" class="ghost-btn" type="button">Log out</button>
+    </section>
+
+    <script src="/static/JS/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eagle Eyes</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/Css/style.css" />
+  </head>
+  <body>
+    <section id="title-screen" class="title-screen">
+      <div class="title-art" aria-hidden="true">
+        <span class="pulse"> </span>
+        <span class="pulse"> </span>
+        <span class="pulse"> </span>
+        <span class="sprite orb o1"> </span>
+        <span class="sprite orb o2"> </span>
+        <span class="sprite orb o3"> </span>
+        <span class="sprite square s1"> </span>
+        <span class="sprite star-dot">★ </span>
+      </div>
+
+      <h2 class="game-title">Eagle Eyes</h2>
+      <p class="tagline">
+        Train your reflexes, your eyes and be a peripheral vision GOD
+      </p>
+      <label class="name-label" for="player-name"
+        >Hey Legend, What's your name?</label
+      >
+
+      <input
+        id="player-name"
+        class="name-input"
+        type="text"
+        maxlength="15"
+        placeholder="Type your name"
+        autocomplete="off"
+      />
+
+      <button id="open-game" class="go-btn big-btn" type="button">
+        Start Game
+      </button>
+      <button id="open-lb" class="ghost-btn" type="button">Leaderboard</button>
+      <button id="open-admin" class="ghost-btn admin-link" type="button">Admin login</button>
+    </section>
+
+    <section id="admin-popup" class="leaderboard" hidden>
+      <div class="lb-card admin-card">
+        <h2>Admin login</h2>
+        <form id="admin-form">
+          <label for="admin-user">Username</label>
+          <input id="admin-user" type="text" autocomplete="username" required />
+
+          <label for="admin-pass">Password</label>
+          <input id="admin-pass" type="password" autocomplete="current-password" required />
+
+          <p id="admin-error" class="admin-error"></p>
+          <button id="admin-login-btn" class="go-btn" type="submit">Log in</button>
+        </form>
+        <button id="admin-close" class="ghost-btn" type="button">Back</button>
+      </div>
+    </section>
+
+    <section id="leaderboard" class="leaderboard" hidden>
+      <div class="lb-card">
+        <h2>Leaderboard</h2>
+
+        <div class="lb-tabs" role="group" aria-label="Difficulty">
+          <button type="button" data-level="Rookie">Rookie</button>
+          <button type="button" data-level="Normal">Normal</button>
+          <button type="button" data-level="Veteran">Veteran</button>
+        </div>
+
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Score</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="lb-rows"></tbody>
+        </table>
+
+        <p id="lb-empty" class="small" hidden>
+          No scores on this level yet. Play a round!
+        </p>
+        <button id="lb-close" class="go-btn" type="button">Back</button>
+      </div>
+    </section>
+
+    <header class="bar">
+      <h1>Eagle Eyes</h1>
+      <div class="hud">
+        <p><span>Score</span><b id="score">0</b></p>
+        <p><span>Time</span><b id="time">60</b></p>
+        <p><span>Level</span><b id="level">1</b></p>
+        <button id="pause-btn" class="pause-btn" type="button">Pause</button>
+        <label class="volume">
+          <span>Music</span>
+          <input id="volume" type="range" min="0" max="100" value="50" />
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <div id="arena" class="arena">
+        <div class="field"></div>
+
+        <div class="ring r1"><span>near</span></div>
+        <div class="ring r2"><span>mid</span></div>
+        <div class="ring r3"><span>far</span></div>
+
+        <button
+          id="center"
+          class="center"
+          type="button"
+          aria-label="Center symbol, Tap it or press SPACE when it shows a star"
+        >
+          +
+        </button>
+
+        <div id="overlay" class="overlay">
+          <section id="intro" class="card">
+            <h2>Eyes on the Center</h2>
+            <ul class="rules">
+              <li>
+                <i class="dot go"></i>Tap the light orbs as fast as you can
+              </li>
+              <li><i class="dot no"></i>Never Tap the red squares</li>
+              <li>
+                <i class="dot star">★</i>Press Space (or tap the centre) when a
+                star appears
+              </li>
+            </ul>
+
+            <p class="small">
+              Don't look at the orbs. Keep staring at the middle and catch them
+              from the corner of the eyes.
+            </p>
+            <div class="diff" role="group" aria-label="Difficulty">
+              <button type="button" data-level="Rookie" aria-pressed="false">
+                Rookie
+              </button>
+              <button type="button" data-level="Normal" aria-pressed="true">
+                Normal
+              </button>
+              <button type="button" data-level="Veteran" aria-pressed="false">
+                Veteran
+              </button>
+            </div>
+
+            <button id="start" class="go-btn" type="button">
+              Start 60-second Round
+            </button>
+          </section>
+
+          <section id="results" class="card results-card" hidden>
+            <div class="res-grid">
+              <div class="res-main">
+                <h2 id="verdict">Round Over</h2>
+                <p class="big">
+                  <b id="final-score">0</b> points
+                  <span id="best-note" class="small"></span>
+                </p>
+                <p id="rank-note" class="small"></p>
+
+                <div class="figures">
+                  <p><b id="avg">-</b><span>Average reaction</span></p>
+                  <p><b id="fastest">-</b><span>Fastest</span></p>
+                  <p><b id="accuracy">-</b><span>Accuracy</span></p>
+                  <p><b id="stars">-</b><span>Stars caught</span></p>
+                </div>
+
+                <h3>Your Field of View</h3>
+                <div id="zones" class="zones"></div>
+                <p id="advice" class="small"></p>
+              </div>
+
+              <div class="res-board">
+                <h3 id="miniLb-title">Top 5</h3>
+                <table class="lb-table mini">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Name</th>
+                      <th>Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="miniLb-rows"></tbody>
+                </table>
+                <p id="miniLb-empty" class="small" hidden>
+                  No scores on this level yet.
+                </p>
+                <button id="results-lb-btn" class="ghost-btn" type="button">
+                  Full leaderboard
+                </button>
+              </div>
+            </div>
+
+            <div class="diff" role="group" aria-label="Difficulty">
+              <button type="button" data-level="Rookie" aria-pressed="false">
+                Rookie
+              </button>
+              <button type="button" data-level="Normal" aria-pressed="true">
+                Normal
+              </button>
+              <button type="button" data-level="Veteran" aria-pressed="false">
+                Veteran
+              </button>
+            </div>
+
+            <button id="again" class="go-btn" type="button">Play Again</button>
+            <button id="results-home-btn" class="ghost-btn" type="button">
+              Back to start screen
+            </button>
+          </section>
+          <section id="pause-card" class="card" hidden>
+            <h2>Paused</h2>
+            <p class="small">Take a breath. The clock is stopped.</p>
+            <button id="resume-btn" class="go-btn" type="button">Resume</button>
+            <button id="home-btn" class="ghost-btn" type="button">
+              Back to start screen
+            </button>
+          </section>
+        </div>
+      </div>
+
+      <section class="trains">
+        <p>
+          <b>Reflexes</b>Every orb is timed from the moment it appears until you
+          hit it.
+        </p>
+        <p>
+          <b>Eyes</b>Orb or Square? You have to tell them apart before your hand
+          moves.
+        </p>
+        <p>
+          <b>Peripheral Vision</b>The star check keeps your gaze in the middle,
+          so the far ring is seen only from the edge of your vision.
+        </p>
+      </section>
+    </main>
+
+    <audio id="bgm" src="/static/music and sfx/Aylex - Drip (freetouse.com).mp3" loop></audio>
+
+    <audio id="missed-sound" src="/static/music and sfx/Missed.mp3"></audio>
+    <audio id="click-sound" src="/static/music and sfx/menu button click.mp3"></audio>
+    <audio id="start-sound" src="/static/music and sfx/start button sound.mp3"></audio>
+    <audio id="star-sound" src="/static/music and sfx/Star caught.mp3"></audio>
+
+    <script src="/static/JS/main.js"></script>
+  </body>
+</html>
